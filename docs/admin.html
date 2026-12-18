@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#37251f">
+    <title>Admin — nathking cakes and snacks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <main class="admin-gate" data-admin-gate>
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>nathking cakes and snacks</span></a>
+      <section class="admin-login" data-admin-login hidden>
+        <p class="eyebrow">NATHKING · STORE ADMIN</p>
+        <h1>Welcome back.</h1>
+        <p>Sign in with your bakery administrator account.</p>
+        <form data-login-form>
+          <label>Email<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <p class="form-message" data-login-error role="alert"></p>
+          <button class="button button-primary" type="submit">Sign in</button>
+          <button class="admin-forgot-password" type="button" data-forgot-password>Forgot password?</button>
+        </form>
+      </section>
+      <section class="admin-setup" data-admin-setup hidden>
+        <p class="eyebrow">SUPABASE CONNECTION</p>
+        <h1>Finish connecting your bakery.</h1>
+        <p data-setup-message></p>
+        <ol><li>Set your Supabase project URL and publishable anon key in <code>supabase-config.js</code>.</li><li>Run <code>supabase-schema.sql</code> in your Supabase SQL Editor.</li><li>Create an Auth user, then add its UUID to <code>public.admin_users</code> using the SQL template at the end of the schema.</li></ol>
+        <p>Never use a service-role key in this browser app.</p>
+      </section>
+    </main>
+    <div class="admin-shell" data-admin-shell hidden>
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="admin.html"><img src="assets/logo.png" alt=""><span>nathking cakes<br>and snacks</span></a>
+        <p class="sidebar-label">MANAGE YOUR BAKERY</p>
+        <nav class="admin-nav" aria-label="Admin sections">
+          <button class="is-active" data-admin-page="overview"><span>01</span> Overview</button>
+          <button data-admin-page="orders"><span>02</span> Orders</button>
+          <button data-admin-page="products"><span>03</span> Products</button>
+          <button data-admin-page="categories"><span>04</span> Categories</button>
+          <button data-admin-page="photos-reviews"><span>05</span> Photos &amp; reviews</button>
+          <button data-admin-page="storefront"><span>06</span> Storefront</button>
+          <button data-admin-page="settings"><span>07</span> Settings</button>
+        </nav>
+        <div class="sidebar-bottom"><a href="index.html">View storefront ↗</a><span>nathking · Admin workspace</span></div>
+      </aside>
+      <div class="admin-main">
+        <header class="admin-topbar"><div><a href="admin.html">Admin</a><span>/</span><b data-breadcrumb>Overview</b></div><div><span data-admin-email></span><button type="button" data-sign-out>Sign out</button></div></header>
+        <main class="admin-content">
+          <p class="admin-error" data-admin-error role="alert"></p>
+          <section class="admin-panel" data-panel="overview">
+            <div class="admin-panel-heading"><div><h1>Overview</h1><p>A little overview of your bakery, all in one place.</p></div><span class="admin-pill">LIVE STORE DATA</span></div>
+            <div class="stats-grid" data-summary-cards></div>
+            <div class="overview-grid"><section class="admin-card revenue-card"><div class="card-heading"><h2>Revenue this week</h2><span data-week-dates></span></div><div class="revenue-chart" data-revenue-chart></div></section><section class="admin-card favorites-card"><h2>Customer favorites</h2><div data-favorites></div></section></div>
+            <section class="admin-card recent-orders"><div class="card-heading"><h2>Recent orders</h2><button class="text-link" type="button" data-go-page="orders">View all orders →</button></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>STATUS / APPROVAL</th><th>DATE</th></tr></thead><tbody data-recent-orders></tbody></table></div></section>
+          </section>
+          <section class="admin-panel" data-panel="orders" hidden>
+            <div class="admin-panel-heading"><div><h1>Orders</h1><p>Track every order from the first craving to the final delivery.</p></div></div>
+            <div class="stats-grid order-stats" data-order-stats></div>
+            <div class="order-filters"><div class="filter-chips" data-order-filters><button class="is-active" data-status-filter="all">All orders</button><button data-status-filter="pending">Pending</button><button data-status-filter="preparing">Preparing</button><button data-status-filter="delivered">Delivered</button></div><input type="search" data-order-search placeholder="Search by order number or customer" aria-label="Search orders"><select data-order-range aria-label="Filter orders by date"><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+            <section class="admin-card"><div class="card-heading"><h2>All orders</h2><span data-order-count></span></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>STATUS / APPROVAL</th><th>DATE</th></tr></thead><tbody data-orders-table></tbody></table></div><p class="table-empty" data-orders-empty hidden>No orders match these filters.</p><div class="order-pagination" data-order-pagination></div></section>
+          </section>
+          <section class="admin-panel" data-panel="products" hidden>
+            <div class="admin-panel-heading"><div><h1>Products</h1><p>Keep your cakes, sweet treats and savory bites up to date.</p></div><button class="button button-green" type="button" data-add-product>+ Add product</button></div>
+            <div class="product-admin-toolbar"><input type="search" data-product-search placeholder="Search products by name" aria-label="Search products"><select data-product-category aria-label="Filter products by category"><option value="all">All categories</option></select><span data-product-count></span></div>
+            <div class="admin-product-grid" data-admin-products></div>
+          </section>
+          <section class="admin-panel" data-panel="categories" hidden>
+            <div class="admin-panel-heading"><div><h1>Categories</h1><p>Organize the menu so every craving is easy to find.</p></div><button class="button button-primary" type="button" data-add-category>+ Add category</button></div>
+            <div class="admin-card category-intro"><h2>A well-organized menu makes choosing a little easier.</h2><p>Group products into categories and choose how they appear in your storefront.</p></div>
+            <section class="admin-card category-admin"><div class="card-heading"><h2>Your categories</h2><span data-category-count></span></div><div data-admin-categories></div></section>
+          </section>
+          <section class="admin-panel" data-panel="photos-reviews" hidden>
+            <div class="admin-panel-heading"><div><h1>Photos &amp; reviews</h1><p>Add photos and customer feedback to your public storefront.</p></div></div>
+            <div class="photo-review-layout">
+              <section class="admin-card">
+                <h2>Add a gallery photo</h2>
+                <p class="photo-review-help">Photos appear on the home page and the Photos &amp; reviews page.</p>
+                <form class="admin-form photo-review-form" data-gallery-form>
+                  <label>Photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+                  <small>JPEG, PNG or WebP · maximum 5 MB</small>
+                  <label>Caption<input name="caption" maxlength="120" required></label>
+                  <label>Image description for accessibility<input name="alt_text" maxlength="240" required></label>
+                  <p class="form-message" data-gallery-error role="alert"></p>
+                  <button class="button button-primary" type="submit">Add photo</button>
+                </form>
+              </section>
+              <section class="admin-card">
+                <div class="card-heading"><h2>Gallery photos</h2><span data-gallery-count></span></div>
+                <div class="admin-gallery-grid" data-gallery-admin></div>
+              </section>
+              <section class="admin-card">
+                <h2>Add a customer review</h2>
+                <p class="photo-review-help">Only reviews marked visible are shown on the public website.</p>
+                <form class="admin-form photo-review-form" data-review-form>
+                  <label>Customer name<input name="customer_name" maxlength="120" required></label>
+                  <label>Review<textarea name="body" maxlength="1200" rows="4" required></textarea></label>
+                  <label>Rating<select name="rating" required><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+                  <label class="check-label"><input name="approved" type="checkbox" checked> Show on website</label>
+                  <p class="form-message" data-review-error role="alert"></p>
+                  <button class="button button-primary" type="submit">Add review</button>
+                </form>
+              </section>
+              <section class="admin-card">
+                <div class="card-heading"><h2>Customer reviews</h2><span data-review-count></span></div>
+                <div class="admin-review-list" data-admin-reviews></div>
+              </section>
+            </div>
+          </section>
+          <section class="admin-panel" data-panel="storefront" hidden>
+            <div class="admin-panel-heading"><div><h1>Storefront</h1><p>Make it yours, while keeping your primary brand color protected.</p></div><button class="button button-primary" type="button" data-save-storefront>Save changes</button></div>
+            <p class="admin-info">Primary color is protected. You can only edit your secondary and tertiary colors.</p>
+            <div class="storefront-layout"><section class="admin-card color-editor"><h2>Website colors</h2><p>Keep your brand consistent across every page.</p><label>Primary color <span>Locked</span><input type="color" value="#087b87" disabled></label><small>Locked · Cannot be changed</small><label>Secondary color <span>Editable</span><input type="color" data-secondary-color value="#37251f"></label><small>Headings, dark sections and text</small><label>Tertiary color <span>Editable</span><input type="color" data-tertiary-color value="#faf6ef"></label><small>Page backgrounds and soft surfaces</small><button class="button button-soft" type="button" data-reset-colors>Reset editable colors</button></section><section class="admin-card storefront-preview"><div class="card-heading"><h2>Storefront preview</h2><span>Desktop</span></div><div data-storefront-preview><div class="preview-announcement">Sweet treats. Savory bites. Special moments.</div><div class="preview-brand"><img src="assets/logo.png" alt=""><b data-preview-name>nathking cakes and snacks</b></div><div class="preview-hero"><h3>A little joy.<br>A lot to celebrate.</h3><p>Custom cakes, sweet treats and small chops for every occasion.</p><a href="shop.html">Explore the bakery</a></div><div class="preview-images"><img src="assets/milky-donuts.jpg" alt=""><img src="assets/cupcakes.jpg" alt=""></div></div><p>Preview changes before saving your storefront colors.</p></section></div>
+          </section>
+          <section class="admin-panel" data-panel="settings" hidden>
+            <div class="admin-panel-heading"><div><h1>Settings</h1><p>Manage your business profile and account preferences.</p></div><button class="button button-primary" type="button" data-save-settings>Save changes</button></div>
+            <div class="settings-grid"><div class="settings-main">
+              <section class="admin-card"><h2>Business profile</h2><div class="logo-editor"><img data-business-logo src="assets/logo.png" alt="Business logo"><label class="button button-soft">Replace logo<input type="file" data-logo-upload accept="image/png,image/jpeg,image/webp" hidden></label><span>Your business logo appears across the storefront.</span></div><label>Business name<input type="text" data-business-name maxlength="120"></label><label>Store description<input type="text" data-business-description maxlength="240"></label></section>
+              <section class="admin-card"><h2>Contact details</h2><label>Business email<input type="email" data-business-email maxlength="180" placeholder="Add business email"></label><label>Phone number<input type="tel" data-business-phone maxlength="40" placeholder="Add business phone"></label><p>Use an international phone format (for example +234...) so cake enquiries can open the bakery's WhatsApp chat.</p></section>
+            </div><aside class="settings-side"><section class="admin-card"><h2>Account &amp; security</h2><label>Account role<input value="Administrator" disabled></label><button class="button button-soft" type="button" data-change-password>Change password</button><button class="button button-soft" type="button" data-manage-sessions>Manage sessions</button></section><section class="admin-card"><h2>Brand permissions</h2><p>Your primary website color stays locked. Update secondary and tertiary colors in Storefront.</p><button class="button button-soft" type="button" data-go-page="storefront">Go to Storefront →</button></section></aside></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog class="admin-dialog" data-product-dialog><form class="admin-form" data-product-form><div class="dialog-heading"><div><p class="eyebrow">MENU MANAGEMENT</p><h2 data-product-dialog-title>Add product</h2></div><button class="icon-close" type="button" data-close-product aria-label="Close product form">×</button></div><input type="hidden" name="id"><label>Product name<input name="name" maxlength="120" required></label><label>Description<textarea name="description" maxlength="400" rows="3" required></textarea></label><div class="form-row"><label>Price (NGN)<input name="price" type="number" min="1" step="1" required></label><label>Category<select name="category_id" required></select></label></div><label>Choose an image from your device<input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label><small>JPEG, PNG or WebP · maximum 5 MB</small><label>Or enter an image path or HTTPS URL<input name="image" placeholder="assets/milky-donuts.jpg"></label><label>Badge<input name="badge" maxlength="60" placeholder="MILKY &amp; SWEET"></label><label class="check-label"><input name="featured" type="checkbox"> Feature on the homepage</label><label class="check-label"><input name="active" type="checkbox" checked> Visible on storefront</label><p class="form-message" data-product-error role="alert"></p><div class="dialog-actions"><button class="button button-soft" type="button" data-cancel-product>Cancel</button><button class="button button-primary" type="submit">Save product</button></div></form></dialog>
+    <dialog class="admin-dialog" data-category-dialog><form class="admin-form" data-category-form><div class="dialog-heading"><div><p class="eyebrow">MENU MANAGEMENT</p><h2 data-category-dialog-title>Add category</h2></div><button class="icon-close" type="button" data-close-category aria-label="Close category form">×</button></div><input type="hidden" name="id"><label>Category name<input name="name" maxlength="80" required></label><label>Description<input name="description" maxlength="160" required></label><label class="check-label"><input name="active" type="checkbox" checked> Visible on storefront</label><p class="form-message" data-category-error role="alert"></p><div class="dialog-actions"><button class="button button-soft" type="button" data-cancel-category>Cancel</button><button class="button button-primary" type="submit">Save category</button></div></form></dialog>
+    <dialog class="admin-dialog" data-password-dialog><form class="admin-form" data-password-form><div class="dialog-heading"><div><p class="eyebrow">ACCOUNT SECURITY</p><h2 data-password-title>Change password</h2></div><button class="icon-close" type="button" data-close-password aria-label="Close password form">×</button></div><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm new password<input name="confirm" type="password" minlength="8" autocomplete="new-password" required></label><p class="form-message" data-password-error role="alert"></p><div class="dialog-actions"><button class="button button-soft" type="button" data-close-password>Cancel</button><button class="button button-primary" type="submit">Update password</button></div></form></dialog>
+    <div class="toast" data-admin-toast role="status" aria-live="polite"></div>
+  </body>
+</html>
