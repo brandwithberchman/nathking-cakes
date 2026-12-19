@@ -51,7 +51,6 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
 .search-bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); }
 .text-button { padding: 6px; border: 0; background: none; color: var(--teal); cursor: pointer; }
 .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; padding: 0 18px; border: 1px solid transparent; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
-.button span { font-size: 15px; line-height: 1; }
 .button-primary { background: var(--teal); color: white; }
 .button-primary:hover { background: var(--teal-dark); }
 .button-ghost { background: transparent; border-color: #9b897b; color: var(--cream); }

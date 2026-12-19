@@ -55,8 +55,8 @@ function productById(id) {
 
 function productLink(product) {
   return product.category === "Custom cakes"
-    ? `<button class="product-link" type="button" data-open-cake>Request a cake <span>↗</span></button>`
-    : `<button class="product-link" type="button" data-open-product="${escapeHtml(product.id)}">View options <span>↗</span></button>`;
+    ? `<button class="product-link" type="button" data-open-cake>Request a cake</button>`
+    : `<button class="product-link" type="button" data-open-product="${escapeHtml(product.id)}">View options</button>`;
 }
 
 function productCard(product) {
@@ -158,8 +158,8 @@ function openProduct(id) {
     <p>${escapeHtml(product.description)}</p>
     <strong class="detail-price">${product.category === "Custom cakes" ? "From " : ""}${formatPrice(product.price)}</strong>
     ${product.category === "Custom cakes"
-      ? '<button class="button button-primary" type="button" data-open-cake>Enquire about a custom cake <span>↗</span></button>'
-      : `<button class="button button-primary" type="button" data-detail-add="${escapeHtml(product.id)}">Add to bag <span>↗</span></button>`}`;
+      ? '<button class="button button-primary" type="button" data-open-cake>Enquire about a custom cake</button>'
+      : `<button class="button button-primary" type="button" data-detail-add="${escapeHtml(product.id)}">Add to bag</button>`}`;
   const cakeButton = dialog.querySelector("[data-open-cake]");
   if (cakeButton) cakeButton.addEventListener("click", () => {
     dialog.close();
